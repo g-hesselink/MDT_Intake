@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDT Intake</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mdt-base.css">
+    <link rel="stylesheet" href="intake.css">
+</head>
+<body>
+    <a class="mdt-logo-fixed" href="#" aria-label="MDT" onclick="event.preventDefault();return false;">
+        <img src="MDT logo warm.png" alt="MDT logo">
+    </a>
+
+    <main class="intake-stage">
+
+        <!-- Voortgangsbalk: zichtbaar vanaf Deel 1 -->
+        <div class="progress" id="progress" hidden>
+            <span class="progress-step" data-step="1"></span>
+            <span class="progress-step" data-step="2"></span>
+            <span class="progress-step" data-step="3"></span>
+            <span class="progress-step" data-step="4"></span>
+            <span class="progress-step" data-step="5"></span>
+        </div>
+
+        <!-- =================== INTRO =================== -->
+        <section class="screen active" data-screen="intro">
+            <div class="container intake-card intake-intro">
+                <!-- Plaats hier optioneel je afbeelding: images/intro.png -->
+                <div class="part-image">
+                    <img src="images/intro.png" alt="" onerror="this.parentElement.classList.add('no-img')">
+                </div>
+                <span class="intro-emoji">🚀</span>
+                <h1 class="title-gradient">Welkom bij jouw MDT-programma!</h1>
+                <p class="subtitle">Maak kennis en laat ons jou leren kennen</p>
+                <p>Wat super leuk dat je meedoet! Om jouw MDT-traject zo goed mogelijk te laten passen bij wat jij leuk vindt en wat je wilt leren, vragen we je om deze intake in te vullen. Zo weten we precies hoe we jou het beste kunnen helpen.</p>
+                <div class="tip">
+                    <strong>💡 Handige tip:</strong> Heb je al met de MDT Intake chatbot gepraat? Je mag jouw antwoorden en de samenvatting uit die chat gewoon kopiëren en in deze vragenlijst plakken! Dat scheelt weer typen.
+                </div>
+                <div class="actions center">
+                    <button type="button" class="btn-primary" data-next="deel-1">
+                        Start de intake <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== DEEL 1 — JOUW GEGEVENS =================== -->
+        <section class="screen" data-screen="deel-1" data-step="1">
+            <div class="container intake-card">
+                <span class="logo-badge">Deel 1 van 5</span>
+                <h1 class="title-gradient">👤 Jouw gegevens</h1>
+                <p class="subtitle">Vertel ons kort wie je bent</p>
+
+                <form class="intake-form" data-form="deel1" novalidate>
+                    <div class="field">
+                        <label>Voornaam <span class="req">*</span></label>
+                        <input type="text" name="voornaam" required autocomplete="given-name">
+                        <span class="error-msg">Vul je voornaam in</span>
+                    </div>
+                    <div class="field">
+                        <label>Voorletters <span class="hint">(optioneel)</span></label>
+                        <input type="text" name="voorletters" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label>Achternaam <span class="req">*</span></label>
+                        <input type="text" name="achternaam" required autocomplete="family-name">
+                        <span class="error-msg">Vul je achternaam in</span>
+                    </div>
+                    <div class="field">
+                        <label>Geboortedatum <span class="req">*</span> <span class="hint">(DD-MM-JJJJ)</span></label>
+                        <input type="text" name="geboortedatum" required pattern="\d{2}-\d{2}-\d{4}" placeholder="DD-MM-JJJJ" inputmode="numeric">
+                        <span class="error-msg">Gebruik het formaat DD-MM-JJJJ</span>
+                    </div>
+                    <div class="field">
+                        <label>E-mailadres <span class="req">*</span></label>
+                        <input type="email" name="email" required autocomplete="email" placeholder="naam@voorbeeld.nl">
+                        <span class="error-msg">Vul een geldig e-mailadres in</span>
+                    </div>
+                    <div class="field">
+                        <label>Leeftijd <span class="hint">(optioneel)</span></label>
+                        <input type="number" name="leeftijd" min="0" max="120" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label>Geslacht / Gender <span class="hint">(optioneel)</span></label>
+                        <input type="text" name="geslacht" autocomplete="off">
+                    </div>
+                </form>
+
+                <div class="actions">
+                    <button type="button" class="btn-back" data-back="intro">← Terug</button>
+                    <button type="button" class="btn-confirm" data-next="deel-2">Volgende →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== DEEL 2 — WIE BEN JIJ =================== -->
+        <section class="screen" data-screen="deel-2" data-step="2">
+            <div class="container intake-card">
+                <span class="logo-badge">Deel 2 van 5</span>
+                <h1 class="title-gradient">💡 Wie ben jij?</h1>
+                <p class="subtitle">We willen jou écht leren kennen</p>
+
+                <form class="intake-form" data-form="deel2" novalidate>
+                    <div class="field">
+                        <label>Wat zijn jouw hobby's en interesses? <span class="req">*</span></label>
+                        <textarea name="hobbies" required placeholder="Bijvoorbeeld sporten, gamen, muziek, koken..."></textarea>
+                        <span class="error-msg">Vul deze vraag in</span>
+                    </div>
+                    <div class="field">
+                        <label>Ben je lid van een vereniging of club? Zo ja, welke? <span class="req">*</span></label>
+                        <textarea name="vereniging" required placeholder="Geen lid? Schrijf dan 'nee'."></textarea>
+                        <span class="error-msg">Vul deze vraag in</span>
+                    </div>
+                </form>
+
+                <div class="actions">
+                    <button type="button" class="btn-back" data-back="deel-1">← Terug</button>
+                    <button type="button" class="btn-confirm" data-next="deel-3">Volgende →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== DEEL 3 — TALENTEN EN DOELEN =================== -->
+        <section class="screen" data-screen="deel-3" data-step="3">
+            <div class="container intake-card">
+                <span class="logo-badge">Deel 3 van 5</span>
+                <h1 class="title-gradient">⭐ Jouw talenten en doelen</h1>
+                <p class="subtitle">Waar word jij blij van — en wat wil je leren?</p>
+
+                <form class="intake-form" data-form="deel3" novalidate>
+                    <div class="field">
+                        <label>Waar ben jij in het dagelijks leven goed in? <span class="req">*</span></label>
+                        <textarea name="goed_in" required></textarea>
+                        <span class="error-msg">Vul deze vraag in</span>
+                    </div>
+                    <div class="field">
+                        <label>Noem 4 positieve eigenschappen van jezelf <span class="req">*</span></label>
+                        <textarea name="eigenschappen" required placeholder="Bijvoorbeeld: vrolijk, creatief, behulpzaam, doorzetter"></textarea>
+                        <span class="error-msg">Vul deze vraag in</span>
+                    </div>
+                    <div class="field">
+                        <label>Waar zou je nog beter in willen worden? <span class="req">*</span></label>
+                        <textarea name="beter_in" required></textarea>
+                        <span class="error-msg">Vul deze vraag in</span>
+                    </div>
+                </form>
+
+                <div class="actions">
+                    <button type="button" class="btn-back" data-back="deel-2">← Terug</button>
+                    <button type="button" class="btn-confirm" data-next="deel-4">Volgende →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== DEEL 4 — JOUW MDT-TRAJECT =================== -->
+        <section class="screen" data-screen="deel-4" data-step="4">
+            <div class="container intake-card">
+                <span class="logo-badge">Deel 4 van 5</span>
+                <h1 class="title-gradient">🎯 Jouw MDT-Traject</h1>
+                <p class="subtitle">Wat wil jij halen uit dit programma?</p>
+
+                <form class="intake-form" data-form="deel4" novalidate>
+                    <div class="field">
+                        <label>Wat is jouw belangrijkste motivatie om mee te doen? <span class="hint">(Waarom wil je meedoen?)</span></label>
+                        <textarea name="motivatie"></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Wat verwacht je te leren tijdens het traject?</label>
+                        <textarea name="verwachting"></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Heb je al specifieke wensen of ideeën over wat je het liefst zou willen doen tijdens je MDT? <span class="req">*</span></label>
+                        <textarea name="wensen" required></textarea>
+                        <span class="error-msg">Vul deze vraag in</span>
+                    </div>
+                    <div class="field">
+                        <label>Wat verwacht jij van ons (de begeleiding) en van het programma? <span class="req">*</span></label>
+                        <textarea name="begeleiding" required></textarea>
+                        <span class="error-msg">Vul deze vraag in</span>
+                    </div>
+                    <div class="field">
+                        <label>Wat is jouw persoonlijke doel voor dit traject?</label>
+                        <textarea name="doel"></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Hoeveel tijd kun jij wekelijks vrijmaken voor jouw MDT-traject? <span class="req">*</span> <span class="hint">(specifieke dagen of uren per week)</span></label>
+                        <textarea name="tijd" required></textarea>
+                        <span class="error-msg">Vul deze vraag in</span>
+                    </div>
+                </form>
+
+                <div class="actions">
+                    <button type="button" class="btn-back" data-back="deel-3">← Terug</button>
+                    <button type="button" class="btn-confirm" data-next="deel-5">Volgende →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== DEEL 5 — AFSLUITING =================== -->
+        <section class="screen" data-screen="deel-5" data-step="5">
+            <div class="container intake-card">
+                <span class="logo-badge">Deel 5 van 5</span>
+                <h1 class="title-gradient">🔒 Afsluiting</h1>
+                <p class="subtitle">Bijna klaar — nog één laatste stap</p>
+
+                <form class="intake-form" data-form="deel5" novalidate>
+                    <div class="field">
+                        <label>Wil je zelf nog iets toevoegen of is er iets dat we over jou moeten weten? <span class="hint">(Bijvoorbeeld allergieën, bijzonderheden of gewoon een vraag)</span></label>
+                        <textarea name="extra" class="large"></textarea>
+                    </div>
+                    <label class="checkbox">
+                        <input type="checkbox" name="akkoord" required>
+                        <span>Ik ga akkoord dat deze gegevens worden gebruikt voor verdere ontwikkeling van het MDT-traject. <span class="req">*</span></span>
+                    </label>
+                    <span class="error-msg" id="akkoord-error" style="display:none;color:#E53E3E;font-size:0.85rem;">Bevestig dat je akkoord gaat om door te gaan</span>
+                </form>
+
+                <div class="actions">
+                    <button type="button" class="btn-back" data-back="deel-4">← Terug</button>
+                    <button type="button" class="btn-confirm" data-next="review">Naar overzicht →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== REVIEW =================== -->
+        <section class="screen" data-screen="review">
+            <div class="container intake-card">
+                <span class="logo-badge">Overzicht</span>
+                <h1 class="title-gradient">📋 Lees je antwoorden door</h1>
+                <p class="subtitle">Klopt alles? Pas gerust nog iets aan.</p>
+
+                <div class="review-list" id="review-list">
+                    <!-- gevuld door JS -->
+                </div>
+
+                <div class="actions">
+                    <button type="button" class="btn-back" data-back="deel-5">← Terug</button>
+                    <button type="button" class="btn-confirm" data-next="finish">Bevestig en ga door →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== FINISH =================== -->
+        <section class="screen" data-screen="finish">
+            <div class="container intake-card">
+                <!-- Plaats hier optioneel je afbeelding: images/finish.png -->
+                <div class="part-image">
+                    <img src="images/finish.png" alt="" onerror="this.parentElement.classList.add('no-img')">
+                </div>
+                <span class="intro-emoji">🎉</span>
+                <h1 class="title-gradient">Top! Je bent klaar.</h1>
+
+                <div class="finish-buttons">
+                    <button type="button" class="btn-primary" id="btn-pdf">
+                        📄 Download als PDF
+                    </button>
+                </div>
+
+                <div class="actions center" style="margin-top:24px;">
+                    <button type="button" class="btn-back" data-back="review">← Nog iets aanpassen</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="intake.js"></script>
+</body>
+</html>
